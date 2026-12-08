@@ -1,0 +1,85 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private authenticated PS6 AI user profile.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the document ID.",
+          "maxLength": 128
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name shown in the sidebar and greeting.",
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "User email address.",
+          "maxLength": 254
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "Optional avatar URL.",
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "number",
+          "description": "Account creation epoch milliseconds."
+        },
+        "updatedAt": {
+          "type": "number",
+          "description": "Last profile update epoch milliseconds."
+        }
+      },
+      "required": ["uid", "displayName", "updatedAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Private chat conversation saved under a user's history subcollection.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "number",
+          "description": "Numeric timestamp identifier."
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the conversation owner.",
+          "maxLength": 128
+        },
+        "title": {
+          "type": "string",
+          "description": "Short summary title for the conversation.",
+          "maxLength": 200
+        },
+        "messages": {
+          "type": "array",
+          "description": "Bounded list of chat messages (max 200 entries)."
+        },
+        "updatedAt": {
+          "type": "number",
+          "description": "Last modified epoch milliseconds."
+        }
+      },
+      "required": ["id", "ownerId", "title", "messages", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Private user profile document accessible only by its owner."
+    },
+    "/users/{userId}/conversations/{conversationId}": {
+      "schema": {
+        "$ref": "#/entities/Conversation"
+      },
+      "description": "Private user chat history conversations accessible only by the owner."
+    }
+  }
+}

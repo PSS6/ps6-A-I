@@ -1,0 +1,6 @@
+{
+  "name": "PS6 AI — Beyond Intelligence",
+  "description": "PS6 AI workspace with AI chat, 18 browser plugins, Code Studio, Image Studio, history, pricing plans, and XKIRO provider settings.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
